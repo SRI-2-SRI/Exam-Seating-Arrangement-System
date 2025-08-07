@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Seating Arrangement System</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        button.reset {
+            background-color: #f44336;
+        }
+        button.reset:hover {
+            background-color: #d32f2f;
+        }
+        button.export {
+            background-color: #2196F3;
+        }
+        button.export:hover {
+            background-color: #0b7dda;
+        }
+        .seating-plan {
+            margin-top: 30px;
+            display: grid;
+            grid-gap: 10px;
+        }
+        .room {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .room h3 {
+            margin-top: 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .seats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            grid-gap: 10px;
+        }
+        .seat {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+            background-color: #f9f9f9;
+        }
+        .student-info {
+            font-size: 0.9em;
+        }
+        .controls {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Exam Seating Arrangement System</h1>
+        
+        <div class="controls">
+            <div class="form-group">
+                <label for="numStudents">Number of Students:</label>
+                <input type="number" id="numStudents" min="1" value="50">
+            </div>
+            
+            <div class="form-group">
+                <label for="numRooms">Number of Rooms:</label>
+                <input type="number" id="numRooms" min="1" value="3">
+            </div>
+            
+            <div class="form-group">
+                <label for="seatsPerRow">Seats per Row:</label>
+                <input type="number" id="seatsPerRow" min="1" value="5">
+            </div>
+            
+            <div class="form-group">
+                <label for="arrangementType">Arrangement Type:</label>
+                <select id="arrangementType">
+                    <option value="sequential">Sequential</option>
+                    <option value="random">Random</option>
+                    <option value="bySubject">By Subject</option>
+                </select>
+            </div>
+            
+            <button onclick="generateSeatingPlan()">Generate Seating Plan</button>
+            <button class="export" onclick="exportToPDF()">Export to PDF</button>
+            <button class="reset" onclick="resetAll()">Reset All</button>
+        </div>
+        
+        <div id="seatingPlan" class="seating-plan"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
